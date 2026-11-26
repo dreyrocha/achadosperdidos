@@ -31,7 +31,7 @@ class TestInterface(unittest.TestCase):
             arquivo = ArquivoJSON(Path(pasta) / 'registros.json')
             sistema = Sistema(arquivo, lambda: datetime(2026,11,26,16,30))
             demo = Path(__file__).resolve().parents[1] / 'dados' / 'demonstracao.json'
-            app = Aplicacao(self.raiz, sistema, demo)
+            app = Aplicacao(self.raiz, sistema)
             self.raiz.update_idletasks()
             self.assertEqual(len(app.abas.tabs()), 3)
             self.assertEqual(app.abas.tabs()[0], str(app.cadastro))
@@ -39,15 +39,15 @@ class TestInterface(unittest.TestCase):
             self.assertEqual(app.abas.tab(app.detalhes, 'state'), 'disabled')
             self.assertEqual(app.opcionais_cadastro.winfo_manager(), '')
             self.assertEqual(app.filtros_extras.winfo_manager(), '')
-            self.assertEqual(app.demo_quadro.winfo_manager(), 'pack')
+            self.assertFalse(hasattr(app, 'demo_quadro'))
             self.assertIn('Nenhum objeto', app.resultado.get())
             with patch('achados.interface.messagebox.showinfo'), \
                  patch('achados.interface.messagebox.showerror') as erro, \
                  patch('achados.interface.messagebox.askyesno', return_value=True):
-                app.carregar_demo()
+                sistema.carregar_demonstracao(demo)
+                app.situacao.set('Todos')
+                app.pesquisar()
                 self.assertEqual(len(app.tabela.get_children()), 7)
-                self.assertEqual(app.situacao.get(), 'Todos')
-                self.assertEqual(app.demo_quadro.winfo_manager(), '')
                 app.situacao.set('Disponíveis')
                 app.filtros['descricao'].set('GARRAFA')
                 app.filtros['cor'].set('azul')
@@ -84,8 +84,7 @@ class TestInterface(unittest.TestCase):
             demo = Path(__file__).resolve().parents[1] / 'dados' / 'demonstracao.json'
             sistema = Sistema(ArquivoJSON(Path(pasta) / 'registros.json'))
             sistema.carregar_demonstracao(demo)
-            app = Aplicacao(self.raiz, sistema, demo)
-            self.assertEqual(app.demo_quadro.winfo_manager(), '')
+            app = Aplicacao(self.raiz, sistema)
             app.mostrar_filtros.set(True)
             app._alternar(app.filtros_extras, app.mostrar_filtros)
             self.assertEqual(app.filtros_extras.winfo_manager(), 'pack')
@@ -109,7 +108,7 @@ class TestInterface(unittest.TestCase):
         with TemporaryDirectory() as pasta:
             demo = Path(__file__).resolve().parents[1] / 'dados' / 'demonstracao.json'
             sistema = Sistema(ArquivoJSON(Path(pasta) / 'registros.json'))
-            app = Aplicacao(self.raiz, sistema, demo)
+            app = Aplicacao(self.raiz, sistema)
             app.mostrar_opcionais.set(True)
             app._alternar(app.opcionais_cadastro, app.mostrar_opcionais)
             app.campos_cadastro['cor'].set('Azul')

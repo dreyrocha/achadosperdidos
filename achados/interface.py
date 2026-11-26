@@ -29,8 +29,8 @@ def configurar_estilo(raiz):
 
 
 class Aplicacao:
-    def __init__(self, raiz, sistema, demonstracao):
-        self.raiz, self.sistema, self.demonstracao = raiz, sistema, demonstracao
+    def __init__(self, raiz, sistema):
+        self.raiz, self.sistema = raiz, sistema
         self.codigo_selecionado = None
         raiz.title("Achados e perdidos • Faculdade")
         raiz.geometry("1100x780")
@@ -41,17 +41,12 @@ class Aplicacao:
         ttk.Label(cabecalho, text="Achados e perdidos", style="Titulo.TLabel").pack(anchor="w")
         ttk.Label(cabecalho, text="Setor da faculdade · Cadastre, localize e registre devoluções.",
                   ).pack(anchor="w", pady=(3, 0))
-        self.demo_quadro = ttk.Frame(raiz, padding=(8, 6))
-        ttk.Label(self.demo_quadro, text="Base vazia. Cadastre um objeto ou explore 7 exemplos fictícios.",
-                  ).pack(side="left", padx=(0, 12))
-        ttk.Button(self.demo_quadro, text="Carregar dados de demonstração", command=self.carregar_demo).pack(side="right")
         # Feedback persistente evita interromper o trabalho com diálogos de sucesso.
-        self.aviso = tk.StringVar(value="As alterações são salvas automaticamente.")
+        self.aviso = tk.StringVar()
         ttk.Label(raiz, textvariable=self.aviso, wraplength=860,
                   padding=(20, 8)).pack(side="bottom", fill="x")
         self.abas = ttk.Notebook(raiz)
         self.abas.pack(fill="both", expand=True, padx=16, pady=(6, 0))
-        self._atualizar_primeiro_uso()
         self.cadastro = ttk.Frame(self.abas, padding=16)
         self.consulta = ttk.Frame(self.abas, padding=16)
         self.detalhes = ttk.Frame(self.abas, padding=16)
@@ -64,12 +59,6 @@ class Aplicacao:
         self.abas.tab(self.detalhes, state="disabled")
         self.pesquisar()
         self.abas.select(self.cadastro)
-
-    def _atualizar_primeiro_uso(self):
-        if self.sistema.arvore.raiz is None:
-            self.demo_quadro.pack(fill="x", padx=20, pady=(0, 6), before=self.abas)
-        else:
-            self.demo_quadro.pack_forget()
 
     @staticmethod
     def _titulo(pai, titulo, ajuda):
@@ -244,7 +233,7 @@ class Aplicacao:
                     objeto.codigo, objeto.descricao, objeto.categoria, objeto.cor or "—",
                     formatar(objeto.entrada, "%d/%m/%Y %H:%M"), objeto.situacao))
             if self.sistema.arvore.raiz is None:
-                self.resultado.set("Nenhum objeto cadastrado. Use Cadastro ou carregue os exemplos no aviso de primeiro uso.")
+                self.resultado.set("Nenhum objeto cadastrado. Use a aba Cadastro de objeto para começar.")
             else:
                 self.resultado.set(f"{len(objetos)} objeto(s) encontrado(s)." if objetos else
                                    "Nenhum objeto encontrado. Tente menos características ou amplie o período de entrada.")
@@ -282,7 +271,6 @@ class Aplicacao:
                 variavel.set("")
             self.mostrar_opcionais.set(False)
             self._alternar(self.opcionais_cadastro, self.mostrar_opcionais)
-            self._atualizar_primeiro_uso()
             self.limpar()
             self._mostrar_objeto(objeto)
             self.aviso.set(f"Objeto {objeto.codigo} cadastrado e salvo. Você pode conferir os detalhes ou cadastrar outro.")
@@ -328,15 +316,4 @@ class Aplicacao:
             self._mostrar_objeto(objeto)
             self.pesquisar()
             self.aviso.set(f"Devolução do objeto {objeto.codigo} salva. Para consultar o histórico, escolha Devolvidos ou Todos.")
-        self._executar(acao)
-
-    def carregar_demo(self):
-        def acao():
-            self.sistema.carregar_demonstracao(self.demonstracao)
-            self._atualizar_primeiro_uso()
-            self.limpar()
-            self.situacao.set("Todos")
-            self.pesquisar()
-            self.abas.select(self.consulta)
-            self.aviso.set("Exemplos carregados e salvos: 7 objetos, incluindo 2 devolvidos. Experimente buscar garrafa e cor azul.")
         self._executar(acao)
