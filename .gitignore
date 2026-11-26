@@ -3,3 +3,6 @@ __pycache__/
 dados/registros.json
 dados/*.tmp
 /docs/
+/AGENTS.md
+/agents.md
+/agentes.md
