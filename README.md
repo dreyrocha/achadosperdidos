@@ -17,6 +17,21 @@ Na pasta do projeto:
 python3 main.py
 ```
 
+Comandos curtos para a apresentação:
+
+| Comando | Ação |
+| --- | --- |
+| `python3 main.py abrir` | Abre a interface (igual a `python3 main.py`) |
+| `python3 main.py demo` | Acrescenta os sete exemplos sem repetir o lote |
+| `python3 main.py limpar` | Apaga todos os registros após digitar `LIMPAR` |
+| `python3 main.py --help` | Mostra a ajuda |
+
+Feche a interface antes de usar `demo` ou `limpar`, pois uma janela aberta mantém sua cópia dos dados em memória.
+A limpeza remove cadastros manuais, exemplos e histórico de devoluções, reinicia os códigos em 1 e
+permite importar a demonstração novamente. O arquivo `dados/demonstracao.json` permanece intacto.
+Também é possível limpar um arquivo de registros inválido, mediante a mesma confirmação explícita.
+A limpeza não tem desfazer; faça uma cópia de `dados/registros.json` se quiser preservar os registros.
+
 No Windows, use `py -3 main.py` ou `python main.py`, conforme a instalação.
 Os caminhos dos dados são relativos ao arquivo `main.py`, não à pasta atual do terminal.
 
@@ -47,7 +62,7 @@ Feche o aplicativo antes da importação para evitar que uma instância aberta g
 Na pasta do projeto:
 
 ```bash
-python3 main.py --importar-demonstracao
+python3 main.py demo
 python3 main.py
 ```
 
@@ -193,7 +208,7 @@ Sem display ou Tkinter, esse teste é ignorado com justificativa; as regras cont
 A validação inclui campos obrigatórios, data/horário inválidos, limites invertidos, código inexistente,
 agrupamento, árvore vazia e degenerada, devolução repetida, leitura/gravação, duplicatas e reinício.
 O fluxo gráfico cobre consulta de garrafa azul, correção, devolução e cadastro.
-Os testes de terminal verificam importação sem Tkinter, base existente, repetição e falhas.
+Os testes de terminal verificam importação sem Tkinter, base existente, repetição, limpeza confirmada/cancelada e falhas.
 O resultado efetivamente observado nesta entrega está em [docs/VERIFICACAO.md](docs/VERIFICACAO.md).
 
 ## Limitações
@@ -201,7 +216,8 @@ O resultado efetivamente observado nesta entrega está em [docs/VERIFICACAO.md](
 - Uso local por um funcionário/uma instância por vez; sem controle de gravações concorrentes.
 - Árvore não balanceada, consultas sem data lineares e reconstrução potencialmente quadrática.
 - JSON completo é regravado; indicado para uma base acadêmica pequena.
-- Entrada fixa, sem exclusão, reabertura de devolução ou auditoria de cada edição.
+- Entrada fixa, sem exclusão pela interface, reabertura de devolução ou auditoria de cada edição.
+  A limpeza integral para demonstração existe somente pelo terminal e exige confirmação.
 - Sem conta de estudante, login, fotos, integrações ou reconhecimento automático de propriedade.
 - Relógio e fuso locais do computador; sem sincronização ou normalização de fuso.
 - Testes não substituem experimentar a interface no computador e na resolução usados na apresentação.
