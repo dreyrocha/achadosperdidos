@@ -109,9 +109,11 @@ class TestSistema(unittest.TestCase):
     def test_demo_explicita_sem_duplicacao(self):
         self.demo()
         self.assertEqual(len(self.sistema.consultar(situacao='todos')), 7)
-        with self.assertRaises(ErroValidacao):
-            self.demo()
+        conteudo = self.caminho.read_bytes()
+        self.assertEqual(self.sistema.carregar_demonstracao(DEMO), 0)
+        self.assertEqual(self.caminho.read_bytes(), conteudo)
         self.sistema = Sistema(self.arquivo)
+        self.assertEqual(self.sistema.carregar_demonstracao(DEMO), 0)
         self.assertEqual(len(self.sistema.consultar(situacao='todos')), 7)
         self.assertEqual(self.cadastrar().codigo, 8)
 
@@ -184,6 +186,40 @@ class TestSistema(unittest.TestCase):
                 self.demo()
         self.assertIsNone(self.sistema.arvore.raiz)
         self.assertEqual(self.sistema.proximo_codigo, 1)
+
+    def test_demo_acrescenta_sem_alterar_cadastros_e_remapeia_codigos(self):
+        anterior = self.cadastrar().para_dict()
+        self.assertEqual(self.sistema.carregar_demonstracao(DEMO), 7)
+        self.assertEqual(self.sistema.obter(1).para_dict(), anterior)
+        self.assertEqual(len(self.sistema.consultar(situacao='todos')), 8)
+        self.assertEqual(self.sistema.obter(2).descricao, 'Garrafa térmica azul com tampa preta')
+        self.assertEqual(self.sistema.obter(6).situacao, 'devolvido')
+        self.sistema = Sistema(self.arquivo)
+        self.assertEqual(self.sistema.carregar_demonstracao(DEMO), 0)
+        self.assertEqual(self.cadastrar().codigo, 9)
+        self.sistema.editar(2, descricao='Exemplo corrigido')
+        self.assertTrue(Sistema(self.arquivo).arquivo.demonstracao_importada)
+
+    def test_falha_demo_em_base_existente_preserva_tudo(self):
+        objeto = self.cadastrar()
+        conteudo = self.caminho.read_bytes()
+        anterior = self.sistema.arvore
+        with patch.object(self.arquivo, 'salvar', side_effect=ErroPersistencia('Disco cheio')):
+            with self.assertRaises(ErroPersistencia):
+                self.demo()
+        self.assertIs(self.sistema.arvore, anterior)
+        self.assertIs(self.sistema.obter(1), objeto)
+        self.assertEqual(self.sistema.proximo_codigo, 2)
+        self.assertFalse(self.arquivo.demonstracao_importada)
+        self.assertEqual(self.caminho.read_bytes(), conteudo)
+        self.assertEqual(self.sistema.carregar_demonstracao(DEMO), 7)
+
+    def test_marcador_de_importacao_invalido(self):
+        dados = json.loads(DEMO.read_text(encoding='utf-8'))
+        dados['demonstracao_importada'] = 'sim'
+        self.caminho.write_text(json.dumps(dados), encoding='utf-8')
+        with self.assertRaises(ErroPersistencia):
+            Sistema(self.arquivo)
 
 
 if __name__ == '__main__':

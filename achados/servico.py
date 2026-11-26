@@ -1,6 +1,7 @@
 """Regras de uso: a interface nunca consulta o arquivo JSON diretamente."""
 from dataclasses import replace
 from datetime import datetime
+from .arvore import ArvoreDatas
 from .modelo import Objeto, ErroValidacao
 from .persistencia import ArquivoJSON
 
@@ -92,16 +93,33 @@ class Sistema:
         return resultados
 
     def carregar_demonstracao(self, caminho):
-        # Só em base vazia: evita duplicar exemplos e misturar códigos existentes.
-        if self.arvore.raiz is not None:
-            raise ErroValidacao("A demonstração só pode ser carregada em uma base vazia.")
-        nova_arvore, novo_codigo = ArquivoJSON(caminho).carregar()
-        if nova_arvore.raiz is None:
+        """Acrescenta os exemplos uma única vez, preservando a base existente."""
+        if self.arquivo.demonstracao_importada:
+            return 0
+        exemplos, _ = ArquivoJSON(caminho).carregar()
+        if exemplos.raiz is None:
             raise ErroValidacao("Arquivo de demonstração ausente ou vazio.")
+
+        # Monta outra árvore para conseguir desfazer o lote inteiro se o disco falhar.
+        # Os registros existentes são preservados, sem mudar seus códigos ou dados.
+        nova_arvore = ArvoreDatas()
+        for objeto in self.arvore.objetos():
+            nova_arvore.inserir(objeto)
+        deslocamento = self.proximo_codigo - 1
+        proximo, quantidade = self.proximo_codigo, 0
+        for exemplo in exemplos.objetos():
+            novo = replace(exemplo, codigo=exemplo.codigo + deslocamento)
+            nova_arvore.inserir(novo)
+            proximo = max(proximo, novo.codigo + 1)
+            quantidade += 1
+
         anterior, codigo_anterior = self.arvore, self.proximo_codigo
-        self.arvore, self.proximo_codigo = nova_arvore, novo_codigo
+        self.arvore, self.proximo_codigo = nova_arvore, proximo
+        self.arquivo.demonstracao_importada = True
         try:
             self.arquivo.salvar(self.arvore, self.proximo_codigo)
         except Exception:
             self.arvore, self.proximo_codigo = anterior, codigo_anterior
+            self.arquivo.demonstracao_importada = False
             raise
+        return quantidade

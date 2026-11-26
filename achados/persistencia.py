@@ -12,6 +12,7 @@ class ErroPersistencia(Exception):
 class ArquivoJSON:
     def __init__(self, caminho):
         self.caminho = Path(caminho)
+        self.demonstracao_importada = False
 
     def carregar(self):
         arvore = ArvoreDatas()
@@ -30,11 +31,15 @@ class ArquivoJSON:
             proximo = dados.get("proximo_codigo")
             if type(proximo) is not int or proximo < 1:
                 raise ValueError("Controle de códigos inválido.")
+            importada = dados.get("demonstracao_importada", False)
+            if type(importada) is not bool:
+                raise ValueError("Controle de importação da demonstração inválido.")
             maior = 0
             for registro in dados["objetos"]:
                 objeto = Objeto.de_dict(registro)
                 arvore.inserir(objeto)  # Rejeita duplicatas, sem índice hash auxiliar.
                 maior = max(maior, objeto.codigo)
+            self.demonstracao_importada = importada
             return arvore, max(proximo, maior + 1)
         except (ValueError, TypeError, KeyError, AttributeError, OverflowError) as erro:
             raise ErroPersistencia(
@@ -43,6 +48,7 @@ class ArquivoJSON:
 
     def salvar(self, arvore, proximo_codigo):
         dados = {"versao": 1, "proximo_codigo": proximo_codigo,
+                 "demonstracao_importada": self.demonstracao_importada,
                  "objetos": [objeto.para_dict() for objeto in arvore.objetos()]}
         temporario = self.caminho.with_name(self.caminho.name + ".tmp")
         try:
