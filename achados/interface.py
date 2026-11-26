@@ -32,14 +32,14 @@ class Aplicacao:
     def __init__(self, raiz, sistema):
         self.raiz, self.sistema = raiz, sistema
         self.codigo_selecionado = None
-        raiz.title("Achados e perdidos • Faculdade")
+        raiz.title("ACHADOS E PERDIDOS - UFPA")
         raiz.geometry("1100x780")
         raiz.minsize(920, 700)
         configurar_estilo(raiz)
         cabecalho = ttk.Frame(raiz, padding=(20, 14, 20, 8))
         cabecalho.pack(fill="x")
         ttk.Label(cabecalho, text="Achados e perdidos", style="Titulo.TLabel").pack(anchor="w")
-        ttk.Label(cabecalho, text="Setor da faculdade · Cadastre, localize e registre devoluções.",
+        ttk.Label(cabecalho, text="UFPA"
                   ).pack(anchor="w", pady=(3, 0))
         # Feedback persistente evita interromper o trabalho com diálogos de sucesso.
         self.aviso = tk.StringVar()
