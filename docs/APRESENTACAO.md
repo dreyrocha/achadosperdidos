@@ -87,12 +87,12 @@ A consulta não abre o JSON e não usa uma coleção nativa como índice.
 Preparação: usar base vazia ou uma cópia de trabalho; não apagar dados reais.
 Os exemplos são importados explicitamente, apenas uma vez em base vazia.
 
-1. Executar `python3 main.py` e clicar **Carregar demonstração**.
-2. Explicar: “A pessoa procura uma garrafa azul e não sabe quando perdeu”.
+1. Executar `python3 main.py` e clicar **Carregar dados de demonstração** no aviso acima das abas.
+2. A consulta abre com os sete registros em **Todos**. Selecione **Disponíveis**. Explicar: “A pessoa procura uma garrafa azul e não sabe quando perdeu”.
 3. Informar descrição `garrafa` e cor `AZUL`, sem período. Clicar **Pesquisar**.
 4. Mostrar os códigos **1 e 3** disponíveis. Explicar o percurso completo e a busca sem diferenciar caixa.
 5. Escolher **Todos** e pesquisar. O código **7**, devolvido, também aparece.
-6. Voltar para **Disponíveis**. Preencher entrada de **20/11/2026** até **23/11/2026**.
+6. Voltar para **Disponíveis**. Abrir **Mais filtros** e preencher entrada de **20/11/2026** até **23/11/2026**.
    Com os filtros de garrafa azul, aparece somente o código **1**. Ambos os limites são inclusivos.
 7. Abrir o código 1. Mostrar encontrado em **21/11**, entrada em **23/11** e armazenamento.
 8. Corrigir o armazenamento para `Gaveta C2` e salvar. A entrada permanece fixa.

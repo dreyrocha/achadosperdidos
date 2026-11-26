@@ -42,15 +42,17 @@ Veja as fontes oficiais em [docs/FONTES.md](docs/FONTES.md).
 
 ## Uso e dados fictícios
 
-1. Abra o programa. No primeiro uso, a base estará vazia.
-2. Clique em **Carregar demonstração** para importar explicitamente os sete exemplos de `dados/demonstracao.json`.
-3. Em Consulta, informe descrição `garrafa` e cor `azul`, deixando o período vazio.
-4. Os objetos disponíveis 1 e 3 aparecem. Selecione uma linha e clique em **Abrir detalhes do selecionado**.
+1. Abra o programa. A primeira aba é **Cadastro de objeto**; os três campos obrigatórios aparecem primeiro.
+2. Com a base vazia, clique em **Carregar dados de demonstração** no aviso acima das abas.
+   A consulta abre com **Todos**, exibindo os sete exemplos de `dados/demonstracao.json`, incluindo dois devolvidos.
+3. Em Consulta, selecione **Disponíveis**, informe descrição `garrafa` e cor `azul`, deixando o período vazio.
+4. Os objetos disponíveis 1 e 3 aparecem. Selecione uma linha e clique em **Abrir detalhes**.
 5. Corrija os campos necessários ou confira a propriedade presencialmente e registre a devolução.
 6. Para consultar o histórico, escolha **Devolvidos** ou **Todos** e pesquise.
-7. Em Cadastro, preencha descrição, categoria e local de armazenamento. Os demais campos são opcionais.
+7. Em Cadastro, preencha descrição, categoria e local de armazenamento. Abra **Informações opcionais** apenas se precisar.
 
 A demonstração só é importada em uma base vazia e não é recarregada automaticamente.
+O aviso de primeiro uso desaparece depois de cadastrar ou importar registros. Não apague sua base para vê-lo novamente.
 Ela inclui registros de 20 a 25/11/2026, várias entradas em 23/11, características semelhantes e campos desconhecidos.
 Os códigos 5 e 7 já estão devolvidos. Novos cadastros usam o relógio local do computador, não as datas dos exemplos.
 
@@ -61,12 +63,17 @@ Os códigos 5 e 7 já estão devolvidos. Novos cadastros usam o relógio local d
 - **Perda:** informação aproximada da pessoa; não é cadastrada nem interpretada como entrada.
 
 O objeto 1 foi encontrado em 21/11 e entrou no setor em 23/11. Uma perda anterior pode exigir busca sem data.
+Abra **Mais filtros** para informar categoria, local encontrado ou período.
 Os filtros inicial e final se referem à **entrada no setor** e são inclusivos. Apenas um limite também é aceito.
 Para uma única data, preencha os dois limites com o mesmo dia.
 Datas na interface usam DD/MM/AAAA; horários HH:MM. Internamente são `date`, `datetime` e `time`.
 O JSON usa ISO 8601. Textos usam comparação por trecho, sem diferenciar maiúsculas/minúsculas;
 acentos continuam significativos. Todos os filtros preenchidos são combinados com **E**.
 **Limpar filtros** restaura a consulta de disponíveis, sem período.
+O resumo acima dos resultados mostra os critérios da última pesquisa, mesmo com os filtros recolhidos.
+Detalhes é habilitada ao abrir um resultado. Confirmações de sucesso aparecem no rodapé, sem caixas extras.
+A interface usa o tema nativo do Tkinter, com espaçamento e agrupamento simples, sem cores personalizadas.
+As decisões e referências de UX estão em [docs/UX.md](docs/UX.md).
 
 ## Organização do código
 

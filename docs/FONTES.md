@@ -25,3 +25,20 @@ não resultados de benchmarks nem citações atribuídas a autores não consulta
 Assistência de desenvolvimento: código, testes e material inicial produzidos com apoio de OpenAI Codex,
 a partir dos requisitos do solicitante. O grupo deve revisar, executar, adaptar às regras da disciplina
 e compreender integralmente o conteúdo antes de apresentá-lo.
+
+
+## Pesquisa de UX
+
+Aplicada à reorganização da interface, preservando o tema nativo e a aparência simples pedida:
+
+- [NN/g — 10 Usability Heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/):
+  visibilidade do estado, reconhecimento, simplicidade e recuperação de erros.
+- [NN/g — Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/):
+  campos opcionais e filtros secundários disponíveis sob demanda.
+- [GOV.UK — Question pages](https://design-system.service.gov.uk/patterns/question-pages/):
+  agrupamento e identificação explícita das informações opcionais, sem asteriscos.
+- [GOV.UK — Button](https://design-system.service.gov.uk/components/button/):
+  rótulos que descrevem a ação e redução de ações concorrentes.
+
+São referências de princípios; o programa não usa componentes web desses sistemas.
+As melhorias esperadas de esforço cognitivo não foram medidas com usuários.

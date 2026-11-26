@@ -10,12 +10,13 @@ Comando, executado com acesso à sessão gráfica:
 python3 -m unittest discover -v
 ```
 
-Resultado observado: **25 testes executados, todos aprovados, sem testes ignorados**.
+Resultado observado: **27 testes executados, todos aprovados, sem testes ignorados**.
 
 - 8 testes de árvore/lista, incluindo 1.100 datas em ordem e limites inclusivos.
 - 16 testes das regras/persistência, incluindo códigos após reinício e falhas de leitura/gravação.
-- 1 teste integrado com Tk real: demonstração, busca de garrafa azul sem data, data inválida,
-  seleção, correção, devolução, novo cadastro e leitura do arquivo salvo.
+- 3 testes integrados com Tk real: demonstração, busca de garrafa azul sem data, data inválida,
+  seleção, correção, devolução, novo cadastro e leitura do arquivo salvo;
+  aba Cadastro inicial, filtros recolhidos com resumo explícito e preservação de campos opcionais.
 
 No teste gráfico, caixas de mensagem são simuladas para evitar interação manual;
 a janela, os campos, o Treeview, o serviço e o arquivo JSON são reais.
@@ -23,13 +24,14 @@ Os arquivos de teste ficam em diretórios temporários. A base `dados/registros.
 
 Uma execução anterior dentro da sessão restrita aprovou os 24 testes de regras/estruturas e ignorou
 os testes gráficos, por não conseguir conectar ao display. A execução final com acesso ao display
-verificou os 25 testes descritos acima.
+verificou os testes descritos acima, incluindo os três testes gráficos após a reorganização de UX.
 
 ## Outras verificações
 
 - `python3 -m compileall -q achados main.py`: concluído sem erros de sintaxe na implementação.
-- Janela construída em 1100 × 760 e 920 × 680: verificação programática das três áreas
-  não encontrou componentes mapeados fora dos limites da janela.
+- Janela construída em 1100 × 780 e 920 × 700: verificação programática das três áreas
+  não encontrou componentes mapeados fora dos limites da janela. A conferência da reorganização
+  incluiu base vazia/com exemplos e campos compactos/expandidos, preservando o tema nativo.
 - A tentativa de captura de tela pelo ambiente falhou; não há captura ou aprovação visual baseada nela.
   A verificação gráfica desta entrega se limita ao fluxo integrado e às dimensões dos componentes.
 
