@@ -1,0 +1,180 @@
+# Achados e perdidos da faculdade
+
+Projeto acadêmico de Estruturas de Dados, destinado aos funcionários do setor.
+Substitui a consulta manual de uma agenda por cadastro, pesquisa combinada e registro de devolução.
+Usa exatamente duas estruturas centrais próprias: árvore binária de busca por data e lista simplesmente encadeada por data.
+
+## Requisitos e execução
+
+- Python 3.10 ou superior (verificado neste ambiente com Python 3.12.3).
+- Tkinter/ttk e uma sessão gráfica desktop.
+- Somente biblioteca padrão; não há pacotes para instalar com `pip`.
+- Sem servidor, banco de dados ou conexão com internet durante o uso.
+
+Na pasta do projeto:
+
+```bash
+python3 main.py
+```
+
+No Windows, use `py -3 main.py` ou `python main.py`, conforme a instalação.
+Os caminhos dos dados são relativos ao arquivo `main.py`, não à pasta atual do terminal.
+
+Verifique o suporte gráfico:
+
+```bash
+python3 -m tkinter
+```
+
+Se o módulo não existir no Ubuntu/Debian, instale o suporte pelo gerenciador do sistema:
+
+```bash
+sudo apt update
+sudo apt install python3-tk
+```
+
+No Windows/macOS, utilize uma distribuição Python com suporte a Tcl/Tk.
+No instalador do Windows, habilite o componente Tcl/Tk, se oferecido.
+Em outras distribuições Linux, consulte o pacote de Tkinter correspondente ao Python utilizado.
+A instalação pode exigir internet; a aplicação pronta funciona offline.
+Tkinter não deve ser instalado por `pip`. Em máquinas sem desktop, os testes de regras funcionam, mas a janela exige display.
+Veja as fontes oficiais em [docs/FONTES.md](docs/FONTES.md).
+
+## Uso e dados fictícios
+
+1. Abra o programa. No primeiro uso, a base estará vazia.
+2. Clique em **Carregar demonstração** para importar explicitamente os sete exemplos de `dados/demonstracao.json`.
+3. Em Consulta, informe descrição `garrafa` e cor `azul`, deixando o período vazio.
+4. Os objetos disponíveis 1 e 3 aparecem. Selecione uma linha e clique em **Abrir detalhes do selecionado**.
+5. Corrija os campos necessários ou confira a propriedade presencialmente e registre a devolução.
+6. Para consultar o histórico, escolha **Devolvidos** ou **Todos** e pesquise.
+7. Em Cadastro, preencha descrição, categoria e local de armazenamento. Os demais campos são opcionais.
+
+A demonstração só é importada em uma base vazia e não é recarregada automaticamente.
+Ela inclui registros de 20 a 25/11/2026, várias entradas em 23/11, características semelhantes e campos desconhecidos.
+Os códigos 5 e 7 já estão devolvidos. Novos cadastros usam o relógio local do computador, não as datas dos exemplos.
+
+### Atenção às datas
+
+- **Entrada no setor:** data e hora automáticas e fixas. Somente a data dessa entrada organiza a árvore.
+- **Encontrado:** data e horário opcionais, corrigíveis, podendo ser anteriores à entrada.
+- **Perda:** informação aproximada da pessoa; não é cadastrada nem interpretada como entrada.
+
+O objeto 1 foi encontrado em 21/11 e entrou no setor em 23/11. Uma perda anterior pode exigir busca sem data.
+Os filtros inicial e final se referem à **entrada no setor** e são inclusivos. Apenas um limite também é aceito.
+Para uma única data, preencha os dois limites com o mesmo dia.
+Datas na interface usam DD/MM/AAAA; horários HH:MM. Internamente são `date`, `datetime` e `time`.
+O JSON usa ISO 8601. Textos usam comparação por trecho, sem diferenciar maiúsculas/minúsculas;
+acentos continuam significativos. Todos os filtros preenchidos são combinados com **E**.
+**Limpar filtros** restaura a consulta de disponíveis, sem período.
+
+## Organização do código
+
+```text
+main.py                       Inicialização, caminhos e mensagens de falha ao abrir
+achados/modelo.py              Objeto, validação, datas e conversão para JSON
+achados/lista.py               NoObjeto e ListaEncadeada: início, fim e próximo
+achados/arvore.py              NoData e ArvoreDatas: inserção, localização e intervalo
+achados/servico.py             Cadastro, filtros, edição, devolução e demonstração
+achados/persistencia.py        Leitura, reconstrução e gravação JSON
+achados/interface.py           Três áreas ttk e tabela visual
+dados/demonstracao.json        Sete registros fictícios, importação explícita
+tests/                        Testes das estruturas, regras, persistência e interface
+docs/APRESENTACAO.md           Roteiro de 10 a 15 minutos e perguntas
+docs/FONTES.md                 Referências efetivamente consultadas
+```
+
+A tabela `ttk.Treeview` apenas exibe os resultados; a árvore acadêmica está em `ArvoreDatas`.
+Listas/dicionários nativos são usados para formulários, serialização e resultados temporários.
+A organização e as consultas em memória percorrem os nós implementados.
+
+## Estruturas e custos
+
+Exemplo de inserção das datas 23, 20 e 25 de novembro:
+
+```text
+                   [23/11]
+                   /     \
+              [20/11]   [25/11]
+
+20/11: início → [guarda-chuva] → [garrafa vermelha] → fim
+23/11: início → [garrafa azul] → [chave] → [garrafa azul devolvida] → fim
+25/11: início → [garrafa plástica] → fim
+```
+
+Datas iguais compartilham o mesmo nó. Cada nó de lista tem objeto e próximo; a lista guarda início e fim.
+O nó de árvore também guarda seu pai, para percorrer sucessores sem recursão ou pilha auxiliar.
+Essa referência faz parte da árvore, não constitui uma terceira estrutura central.
+
+Considere `d` datas, `n` objetos, altura `h`, `k` datas no intervalo e `m` objetos nessas datas.
+Custos abaixo desconsideram o comprimento dos textos e dos registros serializados:
+
+| Operação | Custo |
+| --- | --- |
+| Acrescentar objeto ao fim de uma lista | O(1) |
+| Localizar código na lista de uma data com `l` objetos | O(l) |
+| Localizar/criar data na árvore, sem verificar código global | O(h) |
+| Localizar uma data e percorrer sua lista | O(h + l) |
+| Consultar intervalo e aplicar filtros | O(h + k + m) |
+| Consultar características sem data | O(d + n) |
+| Localizar código globalmente para editar/devolver | O(d + n) no pior caso |
+| Inserir com verificação global de código duplicado | O(d + n + h) no pior caso |
+| Salvar JSON completo | O(d + n) em tempo e O(n) em memória temporária |
+| Carregar e reconstruir com verificação de duplicatas | O(n²) no pior caso |
+
+**A árvore não é balanceada:** datas cronológicas podem formar uma cadeia com `h = d`.
+Não há garantia de O(log d). A referência ao pai evita estouro de recursão, mas não reduz a altura.
+O teste de 1.100 datas demonstra funcionamento nessa configuração; não é uma medição de desempenho.
+O JSON é salvo em ordem cronológica; a reconstrução por inserção direta pode degenerar a árvore.
+Isso é uma limitação deliberada desta versão didática, sem balanceamento.
+
+Verificar duplicatas também percorre os registros, para dispensar índices adicionais.
+Cadastrar, corrigir ou devolver inclui uma gravação completa do JSON: o custo do ponteiro O(1)
+não representa o custo total da operação. Textos maiores aumentam o custo de comparação e serialização;
+em termos de bytes, ler/escrever o arquivo custa proporcionalmente ao seu tamanho.
+
+## Persistência e segurança contra falhas comuns
+
+O arquivo de trabalho `dados/registros.json` é criado na primeira alteração bem-sucedida e ignorado pelo Git.
+O próximo código fica salvo e, ao carregar, é ajustado para ser maior que todos os códigos existentes.
+Os registros nunca são excluídos pela interface.
+
+Arquivo ausente significa primeiro uso. JSON inválido, versão desconhecida, registros inconsistentes ou códigos
+repetidos impedem a abertura da aplicação, com mensagem, sem sobrescrever o arquivo.
+Faça uma cópia de segurança antes de corrigir manualmente um arquivo com problemas.
+
+Ao alterar registros, o serviço atualiza a memória e tenta salvar. Se a gravação falhar, desfaz a alteração em memória.
+A gravação escreve primeiro em `registros.json.tmp` e então substitui o destino no mesmo diretório.
+Pode restar um `.tmp` após falha; ele não é carregado como base principal.
+Isso reduz arquivos parcialmente gravados, mas não substitui backups nem garante proteção contra perda de energia.
+
+## Testes
+
+```bash
+python3 -m unittest discover -v
+```
+
+Somente estruturas:
+
+```bash
+python3 -m unittest tests.test_estruturas -v
+```
+
+Os testes usam diretórios temporários, relógio fixo e falhas de disco simuladas.
+Não alteram a base de trabalho. O teste de interface usa Tk real e simula apenas as caixas de mensagem.
+Sem display ou Tkinter, esse teste é ignorado com justificativa; as regras continuam sendo verificadas.
+
+A validação inclui campos obrigatórios, data/horário inválidos, limites invertidos, código inexistente,
+agrupamento, árvore vazia e degenerada, devolução repetida, leitura/gravação, duplicatas e reinício.
+O fluxo gráfico cobre consulta de garrafa azul, correção, devolução e cadastro.
+O resultado efetivamente observado nesta entrega está em [docs/VERIFICACAO.md](docs/VERIFICACAO.md).
+
+## Limitações
+
+- Uso local por um funcionário/uma instância por vez; sem controle de gravações concorrentes.
+- Árvore não balanceada, consultas sem data lineares e reconstrução potencialmente quadrática.
+- JSON completo é regravado; indicado para uma base acadêmica pequena.
+- Entrada fixa, sem exclusão, reabertura de devolução ou auditoria de cada edição.
+- Sem conta de estudante, login, fotos, integrações ou reconhecimento automático de propriedade.
+- Relógio e fuso locais do computador; sem sincronização ou normalização de fuso.
+- Testes não substituem experimentar a interface no computador e na resolução usados na apresentação.
