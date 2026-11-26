@@ -14,8 +14,8 @@ A documentação online foi consultada durante a produção; não é necessária
 | [Python — unittest](https://docs.python.org/3/library/unittest.html) | TestCase, descoberta, asserções, isolamento e testes essenciais |
 | [Ubuntu — pacote python3-tk](https://packages.ubuntu.com/noble/python3-tk) | Identificação do pacote de suporte a Tkinter no Ubuntu 24.04 |
 
-Outros módulos da biblioteca padrão utilizados: `sys` para saída e diagnóstico de inicialização;
-`tempfile` para isolamento de testes; `unittest.mock` para falhas de disco, relógio/controladores e caixas de mensagem.
+Outros módulos da biblioteca padrão utilizados: `argparse` para a opção de importação no terminal; `sys` para saída e diagnóstico de inicialização;
+`tempfile`, `contextlib` e `io` para isolamento e captura de saída dos testes; `unittest.mock` para falhas de disco, relógio/controladores e caixas de mensagem.
 Não há dependências de terceiros em produção ou nos testes.
 
 A árvore e a lista foram implementadas neste projeto a partir dos requisitos fornecidos na atividade.

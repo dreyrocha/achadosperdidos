@@ -42,19 +42,38 @@ Veja as fontes oficiais em [docs/FONTES.md](docs/FONTES.md).
 
 ## Uso e dados fictícios
 
-1. Abra o programa. A primeira aba é **Cadastro de objeto**; os três campos obrigatórios aparecem primeiro.
-2. Com a base vazia, clique em **Carregar dados de demonstração** no aviso acima das abas.
-   A consulta abre com **Todos**, exibindo os sete exemplos de `dados/demonstracao.json`, incluindo dois devolvidos.
-3. Em Consulta, selecione **Disponíveis**, informe descrição `garrafa` e cor `azul`, deixando o período vazio.
-4. Os objetos disponíveis 1 e 3 aparecem. Selecione uma linha e clique em **Abrir detalhes**.
-5. Corrija os campos necessários ou confira a propriedade presencialmente e registre a devolução.
-6. Para consultar o histórico, escolha **Devolvidos** ou **Todos** e pesquise.
-7. Em Cadastro, preencha descrição, categoria e local de armazenamento. Abra **Informações opcionais** apenas se precisar.
+A demonstração é importada pelo terminal, sem botão ou aviso na interface.
+Feche o aplicativo antes da importação para evitar que uma instância aberta grave uma cópia antiga da base.
+Na pasta do projeto:
 
-A demonstração só é importada em uma base vazia e não é recarregada automaticamente.
-O aviso de primeiro uso desaparece depois de cadastrar ou importar registros. Não apague sua base para vê-lo novamente.
-Ela inclui registros de 20 a 25/11/2026, várias entradas em 23/11, características semelhantes e campos desconhecidos.
-Os códigos 5 e 7 já estão devolvidos. Novos cadastros usam o relógio local do computador, não as datas dos exemplos.
+```bash
+python3 main.py --importar-demonstracao
+python3 main.py
+```
+
+No Windows, troque `python3` por `py -3` ou pelo comando Python utilizado na instalação.
+O primeiro comando funciona mesmo sem Tkinter ou sessão gráfica; o segundo abre o aplicativo.
+A importação acrescenta os sete exemplos de `dados/demonstracao.json` **mesmo se já houver cadastros**.
+Os registros existentes são preservados; os exemplos recebem códigos livres a partir do próximo código da base.
+Não é necessário renomear nem apagar `registros.json`.
+
+1. Abra o programa. A primeira aba é **Cadastro de objeto**.
+2. Acesse **Consulta e resultados**, escolha **Todos** e clique em **Pesquisar** para ver disponíveis e devolvidos.
+3. Para o exemplo da garrafa, escolha **Disponíveis**, informe descrição `garrafa` e cor `azul`, sem período.
+4. Selecione uma linha e clique em **Abrir detalhes** para corrigir ou registrar a devolução.
+5. Para cadastrar, preencha descrição, categoria e armazenamento. Abra **Informações opcionais** apenas se precisar.
+
+A importação grava o marcador `demonstracao_importada` no JSON. Repetir o comando, inclusive depois de
+reiniciar ou editar um exemplo, não duplica os registros. Esse marcador é apenas controle de importação,
+não um índice de consulta. Arquivos antigos sem esse campo continuam sendo aceitos, assumindo que a
+importação pelo terminal ainda não ocorreu. Se sua base antiga já contém exemplos importados pela interface
+anterior, o primeiro comando pode acrescentar outro lote; o marcador não pode identificar esse histórico ausente.
+
+Os exemplos têm entradas de 20 a 25/11/2026, objetos semelhantes, várias entradas no mesmo dia e campos desconhecidos.
+Dois exemplos já estão devolvidos. Em uma base inicialmente vazia, os códigos são 1 a 7;
+com cadastros anteriores, esses códigos são deslocados. Cadastros novos usam o relógio local do computador.
+A primeira importação faz uma cópia das estruturas para permitir desfazer o lote em caso de falha;
+se não puder gravar, a base original permanece intacta.
 
 ### Atenção às datas
 
@@ -78,7 +97,7 @@ As decisões e referências de UX estão em [docs/UX.md](docs/UX.md).
 ## Organização do código
 
 ```text
-main.py                       Inicialização, caminhos e mensagens de falha ao abrir
+main.py                       Inicialização, importação pelo terminal e caminhos
 achados/modelo.py              Objeto, validação, datas e conversão para JSON
 achados/lista.py               NoObjeto e ListaEncadeada: início, fim e próximo
 achados/arvore.py              NoData e ArvoreDatas: inserção, localização e intervalo
@@ -143,7 +162,7 @@ em termos de bytes, ler/escrever o arquivo custa proporcionalmente ao seu tamanh
 ## Persistência e segurança contra falhas comuns
 
 O arquivo de trabalho `dados/registros.json` é criado na primeira alteração bem-sucedida e ignorado pelo Git.
-O próximo código fica salvo e, ao carregar, é ajustado para ser maior que todos os códigos existentes.
+O próximo código e o marcador de demonstração ficam salvos. Ao carregar, o código é ajustado para ser maior que todos os códigos existentes.
 Os registros nunca são excluídos pela interface.
 
 Arquivo ausente significa primeiro uso. JSON inválido, versão desconhecida, registros inconsistentes ou códigos
@@ -174,6 +193,7 @@ Sem display ou Tkinter, esse teste é ignorado com justificativa; as regras cont
 A validação inclui campos obrigatórios, data/horário inválidos, limites invertidos, código inexistente,
 agrupamento, árvore vazia e degenerada, devolução repetida, leitura/gravação, duplicatas e reinício.
 O fluxo gráfico cobre consulta de garrafa azul, correção, devolução e cadastro.
+Os testes de terminal verificam importação sem Tkinter, base existente, repetição e falhas.
 O resultado efetivamente observado nesta entrega está em [docs/VERIFICACAO.md](docs/VERIFICACAO.md).
 
 ## Limitações

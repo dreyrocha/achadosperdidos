@@ -10,9 +10,9 @@ nativa, simples e funcional do Tkinter. Não foram adicionados cores próprias, 
 | A consulta abria antes do cadastro | Cadastro é a primeira aba e a tela inicial | Atender à ordem de trabalho solicitada |
 | Sete campos apareciam com o mesmo peso | Três obrigatórios primeiro; informações opcionais expansíveis | Concentrar atenção no necessário para registrar |
 | Muitos filtros ocupavam a tela antes dos resultados | Descrição, cor e situação visíveis; categoria, local e período em Mais filtros | Mostrar primeiro os critérios do exemplo de uso e reservar espaço para resultados |
-| Importação de exemplos concorria com ações da consulta | Aviso acima das abas, visível enquanto a base estiver vazia | Facilitar descobrir como experimentar o sistema |
-| Devolvidos dos exemplos não apareciam inicialmente | Importação abre consulta em Todos, com sete registros | Mostrar o conjunto completo sem exigir descobrir o filtro de situação |
-| Tela vazia não indicava o próximo passo | Mensagem distingue base vazia de busca sem correspondência | Orientar cadastro, demonstração ou revisão dos filtros |
+| Importação de exemplos ocupava a interface cotidiana | Comando de terminal documentado, sem botão ou aviso | Manter o foco nas tarefas do funcionário |
+| Exemplos devolvidos não apareciam na consulta padrão | Instrução no terminal para consultar Todos | Manter disponíveis como padrão cotidiano e explicar como ver o histórico |
+| Tela vazia não indicava o próximo passo | Mensagem distingue base vazia de busca sem correspondência | Orientar cadastro ou revisão dos filtros |
 | Sucessos exigiam fechar caixas de mensagem | Confirmações no rodapé | Reduzir interrupções nas tarefas rotineiras |
 | Detalhes podia abrir vazio | Aba desabilitada até abrir um resultado; botão habilitado com seleção | Evitar ações sem contexto |
 | Filtros recolhidos poderiam ser esquecidos | Resumo textual dos critérios da última consulta sempre visível | Tornar as restrições reconhecíveis |
@@ -21,7 +21,8 @@ nativa, simples e funcional do Tkinter. Não foram adicionados cores próprias, 
 O formulário mantém os rótulos visíveis. A edição mostra os opcionais abertos para conferir todos os dados.
 A consulta aceita Enter nos filtros e duplo clique/Enter na linha selecionada.
 O rodapé informa sucesso; erros continuam com mensagens explícitas, e a devolução exige confirmação presencial.
-A base de trabalho nunca é substituída pela demonstração. O aviso desaparece quando houver registros.
+A importação pelo terminal acrescenta exemplos sem substituir os cadastros existentes.
+A tela não exibe instruções de importação nem aviso permanente de salvamento automático.
 
 ## Fundamentação
 
@@ -39,7 +40,7 @@ sem afirmar que sejam os mais frequentes entre funcionários reais.
 
 ## Verificação e limites
 
-Testes integrados verificam a aba inicial, a importação dos sete exemplos, o fluxo de cadastro/edição/devolução,
+Testes do terminal verificam a importação dos exemplos; testes gráficos verificam a aba inicial e o fluxo de cadastro/edição/devolução,
 a preservação dos opcionais e o resumo de filtros mesmo recolhidos.
 O encaixe das áreas é verificado na sessão gráfica, com campos compactos e expandidos.
 

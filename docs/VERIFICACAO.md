@@ -10,13 +10,14 @@ Comando, executado com acesso à sessão gráfica:
 python3 -m unittest discover -v
 ```
 
-Resultado observado: **27 testes executados, todos aprovados, sem testes ignorados**.
+Resultado observado: **34 testes executados, todos aprovados, sem testes ignorados**.
 
 - 8 testes de árvore/lista, incluindo 1.100 datas em ordem e limites inclusivos.
-- 16 testes das regras/persistência, incluindo códigos após reinício e falhas de leitura/gravação.
+- 19 testes das regras/persistência, incluindo códigos após reinício e falhas de leitura/gravação.
 - 3 testes integrados com Tk real: demonstração, busca de garrafa azul sem data, data inválida,
   seleção, correção, devolução, novo cadastro e leitura do arquivo salvo;
   aba Cadastro inicial, filtros recolhidos com resumo explícito e preservação de campos opcionais.
+- 4 testes de terminal, incluindo importação sem Tkinter/display, repetição, base existente e falhas.
 
 No teste gráfico, caixas de mensagem são simuladas para evitar interação manual;
 a janela, os campos, o Treeview, o serviço e o arquivo JSON são reais.
@@ -24,7 +25,7 @@ Os arquivos de teste ficam em diretórios temporários. A base `dados/registros.
 
 Uma execução anterior dentro da sessão restrita aprovou os 24 testes de regras/estruturas e ignorou
 os testes gráficos, por não conseguir conectar ao display. A execução final com acesso ao display
-verificou os testes descritos acima, incluindo os três testes gráficos após a reorganização de UX.
+verificou os testes descritos acima, incluindo a importação pelo terminal e os três testes gráficos.
 
 ## Outras verificações
 

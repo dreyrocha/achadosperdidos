@@ -84,11 +84,14 @@ A consulta não abre o JSON e não usa uma coleção nativa como índice.
 
 ## 5. Demonstração: garrafa azul sem data de perda — 3 minutos
 
-Preparação: usar base vazia ou uma cópia de trabalho; não apagar dados reais.
-Os exemplos são importados explicitamente, apenas uma vez em base vazia.
+Preparação: usar uma cópia de trabalho; não apagar dados reais.
+Com o aplicativo fechado, importar os exemplos pelo terminal. A importação aceita base existente e não repete o lote.
+O roteiro abaixo usa uma base inicialmente vazia para que os códigos sejam 1 a 7.
+Em bases com cadastros anteriores, localize os exemplos pela descrição, pois seus códigos serão deslocados.
 
-1. Executar `python3 main.py` e clicar **Carregar dados de demonstração** no aviso acima das abas.
-2. A consulta abre com os sete registros em **Todos**. Selecione **Disponíveis**. Explicar: “A pessoa procura uma garrafa azul e não sabe quando perdeu”.
+1. Executar `python3 main.py --importar-demonstracao` e depois `python3 main.py`.
+2. Acessar **Consulta e resultados**, escolher **Todos** e pesquisar para mostrar os sete exemplos.
+   Selecionar **Disponíveis**. Explicar: “A pessoa procura uma garrafa azul e não sabe quando perdeu”.
 3. Informar descrição `garrafa` e cor `AZUL`, sem período. Clicar **Pesquisar**.
 4. Mostrar os códigos **1 e 3** disponíveis. Explicar o percurso completo e a busca sem diferenciar caixa.
 5. Escolher **Todos** e pesquisar. O código **7**, devolvido, também aparece.
@@ -108,7 +111,7 @@ Se houver tempo, fechar e abrir a aplicação para mostrar que os registros pers
 
 Mostrar `ArquivoJSON.carregar`, `ArquivoJSON.salvar` e `Sistema.cadastrar`.
 
-- JSON guarda registros e próximo código; não executa consultas.
+- JSON guarda registros, próximo código e marcador de importação; não executa consultas.
 - Ao iniciar, cada registro é reinserido na árvore e na lista da data correspondente.
 - Códigos duplicados são rejeitados, mesmo em datas diferentes.
 - Arquivo ausente inicia uma base vazia; arquivo inválido interrompe a abertura sem sobrescrevê-lo.
@@ -168,6 +171,8 @@ Revezar o papel de demonstrador durante os ensaios e reservar até cinco minutos
 - **O que acontece com três entradas no mesmo dia?** Um nó de árvore e três nós encadeados nessa lista.
 - **Por que buscar sem data é linear?** Não há outro índice; é necessário testar características em todos os objetos.
 - **Como evitar código repetido?** Contador persistido, ajuste pelo maior código carregado e verificação nas estruturas.
+- **Como repetir a importação?** O comando consulta um marcador persistido e não acrescenta outro lote.
+  A primeira importação com cadastros existentes desloca os códigos dos exemplos para preservar os originais.
 - **A árvore fica equilibrada?** Não. Datas ordenadas podem gerar uma cadeia.
 - **Onde está a pilha de percurso?** Não foi implementada. Sucessores usam filhos e referência ao pai.
 - **Por que guardar o pai?** Para subir até o próximo ancestral válido sem recursão.
