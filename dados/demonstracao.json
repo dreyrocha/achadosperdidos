@@ -1,0 +1,97 @@
+{
+  "versao": 1,
+  "proximo_codigo": 8,
+  "objetos": [
+    {
+      "codigo": 1,
+      "entrada": "2026-11-23T10:30:00",
+      "descricao": "Garrafa térmica azul com tampa preta",
+      "categoria": "Garrafa",
+      "armazenamento": "Prateleira A1",
+      "cor": "Azul",
+      "local_encontrado": "Biblioteca",
+      "data_encontrado": "2026-11-21",
+      "hora_encontrado": "16:10:00",
+      "situacao": "disponível",
+      "devolucao": null
+    },
+    {
+      "codigo": 2,
+      "entrada": "2026-11-20T09:15:00",
+      "descricao": "Guarda-chuva preto dobrável",
+      "categoria": "Guarda-chuva",
+      "armazenamento": "Armário B2",
+      "cor": "Preto",
+      "local_encontrado": "Bloco B",
+      "data_encontrado": null,
+      "hora_encontrado": null,
+      "situacao": "disponível",
+      "devolucao": null
+    },
+    {
+      "codigo": 3,
+      "entrada": "2026-11-25T14:00:00",
+      "descricao": "Garrafa plástica azul transparente",
+      "categoria": "Garrafa",
+      "armazenamento": "Prateleira A2",
+      "cor": "Azul",
+      "local_encontrado": "Quadra",
+      "data_encontrado": "2026-11-24",
+      "hora_encontrado": null,
+      "situacao": "disponível",
+      "devolucao": null
+    },
+    {
+      "codigo": 4,
+      "entrada": "2026-11-23T11:45:00",
+      "descricao": "Chave com chaveiro de estrela",
+      "categoria": "Chaves",
+      "armazenamento": "Gaveta C1",
+      "cor": "",
+      "local_encontrado": "",
+      "data_encontrado": null,
+      "hora_encontrado": null,
+      "situacao": "disponível",
+      "devolucao": null
+    },
+    {
+      "codigo": 5,
+      "entrada": "2026-11-20T13:20:00",
+      "descricao": "Garrafa térmica vermelha",
+      "categoria": "Garrafa",
+      "armazenamento": "Prateleira A1",
+      "cor": "Vermelha",
+      "local_encontrado": "Cantina",
+      "data_encontrado": null,
+      "hora_encontrado": null,
+      "situacao": "devolvido",
+      "devolucao": "2026-11-22T15:00:00"
+    },
+    {
+      "codigo": 6,
+      "entrada": "2026-11-24T08:40:00",
+      "descricao": "Caderno azul de matemática",
+      "categoria": "Material escolar",
+      "armazenamento": "Armário B1",
+      "cor": "Azul",
+      "local_encontrado": "Sala 204",
+      "data_encontrado": null,
+      "hora_encontrado": null,
+      "situacao": "disponível",
+      "devolucao": null
+    },
+    {
+      "codigo": 7,
+      "entrada": "2026-11-23T15:05:00",
+      "descricao": "Garrafa azul de metal com adesivo",
+      "categoria": "Garrafa",
+      "armazenamento": "Prateleira A3",
+      "cor": "Azul",
+      "local_encontrado": "",
+      "data_encontrado": null,
+      "hora_encontrado": null,
+      "situacao": "devolvido",
+      "devolucao": "2026-11-25T09:20:00"
+    }
+  ]
+}
