@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, time
 
 
+# --- VALIDAÇÃO E CONVERSÃO DE DATAS E HORÁRIOS ---
 class ErroValidacao(ValueError):
     """Entrada incompatível com as regras do sistema."""
 
@@ -31,6 +32,7 @@ def horario_brasileiro(texto):
         raise ErroValidacao("Informe um horário válido no formato HH:MM.") from erro
 
 
+# --- PRINCIPAL DADOS DO OBJETO ---
 @dataclass
 class Objeto:
     codigo: int
@@ -45,6 +47,7 @@ class Objeto:
     situacao: str = "disponível"
     devolucao: datetime | None = None
 
+    # --- VALIDAÇÃO DOS DADOS DO OBJETO ---
     def __post_init__(self):
         if type(self.codigo) is not int or self.codigo < 1:
             raise ErroValidacao("O código deve ser um inteiro positivo.")
@@ -76,6 +79,7 @@ class Objeto:
             if self.devolucao < self.entrada:
                 raise ErroValidacao("A devolução não pode ser anterior à entrada.")
 
+    # --- PRINCIPAL CONVERSÃO ENTRE OBJETO E DICIONÁRIO JSON ---
     def para_dict(self):
         return {
             "codigo": self.codigo, "entrada": self.entrada.isoformat(),

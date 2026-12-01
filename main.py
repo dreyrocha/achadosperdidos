@@ -12,6 +12,7 @@ BASE = Path(__file__).resolve().parent
 
 
 def main(argumentos=None):
+    # --- PRINCIPAL COMANDOS DO TERMINAL ---
     parser = argparse.ArgumentParser(description="Sistema interno de achados e perdidos.")
     parser.add_argument("comando", nargs="?", default="abrir", choices=("abrir", "demo", "limpar"),
                         help="abrir: inicia o sistema; demo: importa exemplos; limpar: apaga todos os registros")
@@ -21,6 +22,7 @@ def main(argumentos=None):
     if opcoes.importar_demonstracao and opcoes.comando != "abrir":
         parser.error("Use apenas um comando por vez.")
     caminho = BASE / "dados" / "registros.json"
+    # --- LIMPEZA DA BASE COM CONFIRMAÇÃO ---
     if opcoes.comando == "limpar":
         print("Feche o aplicativo antes de continuar.")
         print(f"Arquivo: {caminho}")
@@ -42,6 +44,7 @@ def main(argumentos=None):
         print("Base limpa. Todos os registros foram apagados e os códigos reiniciados em 1.")
         print("Use python3 main.py demo para importar os exemplos novamente.")
         return 0
+    # --- PRINCIPAL IMPORTAÇÃO DA DEMONSTRAÇÃO ---
     if opcoes.comando == "demo" or opcoes.importar_demonstracao:
         # Este caminho funciona sem Tkinter e sem display. Feche a interface antes.
         try:
@@ -57,6 +60,7 @@ def main(argumentos=None):
         print("Abra o aplicativo, acesse Consulta e resultados e escolha Todos para ver disponíveis e devolvidos.")
         return 0
 
+    # --- INICIALIZAÇÃO GRÁFICA E TRATAMENTO DE FALHAS ---
     try:
         import tkinter as tk
         from tkinter import messagebox
@@ -79,6 +83,7 @@ def main(argumentos=None):
                              "Faça uma cópia e corrija o arquivo antes de tentar novamente.", parent=raiz)
         raiz.destroy()
         return 1
+    # --- PRINCIPAL EXECUÇÃO DA INTERFACE ---
     Aplicacao(raiz, sistema)
     raiz.mainloop()
     return 0

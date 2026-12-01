@@ -10,6 +10,7 @@ class Sistema:
     CAMPOS_EDITAVEIS = ("descricao", "categoria", "armazenamento", "cor",
                         "local_encontrado", "data_encontrado", "hora_encontrado")
 
+    # --- PRINCIPAL CARREGAMENTO E LOCALIZAÇÃO DOS OBJETOS ---
     def __init__(self, arquivo, relogio=datetime.now):
         self.arquivo = arquivo
         self.relogio = relogio
@@ -21,6 +22,7 @@ class Sistema:
             raise ErroValidacao(f"Objeto de código {codigo} não encontrado.")
         return objeto
 
+    # --- PRINCIPAL CADASTRO NA ÁRVORE E NA LISTA ---
     def cadastrar(self, **campos):
         self._validar_campos(campos)
         if any(campo not in campos for campo in ("descricao", "categoria", "armazenamento")):
@@ -33,7 +35,7 @@ class Sistema:
         try:
             self.arquivo.salvar(self.arvore, self.proximo_codigo)
         except Exception:
-            # Desfaz apenas a inclusão que não foi salva. Não há exclusão pelo usuário.
+            # --- PROTEÇÃO CONTRA FALHA NA GRAVAÇÃO DO CADASTRO ---
             self.proximo_codigo -= 1
             if fim_anterior is not None:
                 fim_anterior.proximo = None
@@ -49,10 +51,12 @@ class Sistema:
             raise
         return objeto
 
+    # --- VALIDAÇÃO DOS CAMPOS EDITÁVEIS ---
     def _validar_campos(self, campos):
         if any(campo not in self.CAMPOS_EDITAVEIS for campo in campos):
             raise ErroValidacao("Código, entrada e situação não são campos editáveis.")
 
+    # --- ATUALIZAÇÃO COM PROTEÇÃO CONTRA FALHA DE GRAVAÇÃO ---
     def _atualizar(self, atual, novo):
         # A validação ocorre na cópia antes de modificar o objeto ligado à lista.
         anteriores = vars(atual).copy()
@@ -64,6 +68,7 @@ class Sistema:
             raise
         return atual
 
+    # --- PRINCIPAL CORREÇÃO E DEVOLUÇÃO ---
     def editar(self, codigo, **campos):
         self._validar_campos(campos)
         atual = self.obter(codigo)
@@ -76,6 +81,7 @@ class Sistema:
         novo = replace(atual, situacao="devolvido", devolucao=self.relogio())
         return self._atualizar(atual, novo)
 
+    # --- PRINCIPAL CONSULTA NA ÁRVORE E NAS LISTAS ---
     def consultar(self, descricao="", categoria="", cor="", local_encontrado="",
                   inicio=None, fim=None, situacao="disponível"):
         if situacao not in ("disponível", "devolvido", "todos"):
@@ -92,6 +98,7 @@ class Sistema:
                     resultados.append(objeto)
         return resultados
 
+    # --- IMPORTAÇÃO DOS DADOS DE DEMONSTRAÇÃO ---
     def carregar_demonstracao(self, caminho):
         """Acrescenta os exemplos uma única vez, preservando a base existente."""
         if self.arquivo.demonstracao_importada:

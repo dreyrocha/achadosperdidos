@@ -1,19 +1,23 @@
 """Árvore binária de busca sem balanceamento, indexada por date."""
 from datetime import date
+from typing import Optional
+
 from .lista import ListaEncadeada
 from .modelo import ErroValidacao
 
 
+# --- PRINCIPAL NÓ DE DATA E SUA LISTA DE OBJETOS ---
 class NoData:
     def __init__(self, data, pai=None):
         self.data = data
         self.objetos = ListaEncadeada()
-        self.esquerdo = None
-        self.direito = None
+        self.esquerdo: Optional["NoData"] = None
+        self.direito: Optional["NoData"] = None
         # O pai permite percurso iterativo sem pilha auxiliar nem recursão.
         self.pai = pai
 
 
+# --- PRINCIPAL BUSCA E INSERÇÃO NA ÁRVORE ---
 class ArvoreDatas:
     def __init__(self):
         self.raiz = None
@@ -41,18 +45,22 @@ class ArvoreDatas:
         if self.raiz is None:
             self.raiz = NoData(data)
         atual = self.raiz
+        assert atual is not None
         while data != atual.data:
             if data < atual.data:
+                assert atual is not None
                 if atual.esquerdo is None:
                     atual.esquerdo = NoData(data, atual)
                 atual = atual.esquerdo
             else:
+                assert atual is not None
                 if atual.direito is None:
                     atual.direito = NoData(data, atual)
                 atual = atual.direito
         atual.objetos.inserir(objeto)
         return atual
 
+    # --- PRINCIPAL PERCURSO DA ÁRVORE POR DATA ---
     @staticmethod
     def _sucessor(no):
         if no.direito is not None:

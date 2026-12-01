@@ -14,6 +14,7 @@ class ArquivoJSON:
         self.caminho = Path(caminho)
         self.demonstracao_importada = False
 
+    # --- PRINCIPAL LEITURA DO JSON ---
     def carregar(self):
         arvore = ArvoreDatas()
         try:
@@ -24,6 +25,7 @@ class ArquivoJSON:
             raise ErroPersistencia(f"Não foi possível ler {self.caminho}: {erro}") from erro
         try:
             dados = json.loads(texto)
+            # --- VALIDAÇÃO DO FORMATO E DOS CONTROLES DO ARQUIVO ---
             if not isinstance(dados, dict) or dados.get("versao") != 1:
                 raise ValueError("Formato ou versão de arquivo inválido.")
             if not isinstance(dados.get("objetos"), list):
@@ -34,6 +36,7 @@ class ArquivoJSON:
             importada = dados.get("demonstracao_importada", False)
             if type(importada) is not bool:
                 raise ValueError("Controle de importação da demonstração inválido.")
+            # --- PRINCIPAL RECONSTRUÇÃO DA ÁRVORE E DAS LISTAS ---
             maior = 0
             for registro in dados["objetos"]:
                 objeto = Objeto.de_dict(registro)
@@ -46,10 +49,12 @@ class ArquivoJSON:
                 f"Arquivo inválido: {self.caminho}. Nenhum dado foi alterado. {erro}"
             ) from erro
 
+    # --- PRINCIPAL CONVERSÃO DOS REGISTROS PARA JSON ---
     def salvar(self, arvore, proximo_codigo):
         dados = {"versao": 1, "proximo_codigo": proximo_codigo,
                  "demonstracao_importada": self.demonstracao_importada,
                  "objetos": [objeto.para_dict() for objeto in arvore.objetos()]}
+        # --- GRAVAÇÃO COM PROTEÇÃO DO ARQUIVO ORIGINAL ---
         temporario = self.caminho.with_name(self.caminho.name + ".tmp")
         try:
             self.caminho.parent.mkdir(parents=True, exist_ok=True)

@@ -18,6 +18,7 @@ def formatar(valor, formato):
     return valor.strftime(formato) if valor else "Não informado"
 
 
+# --- CONFIGURAÇÃO VISUAL ---
 def configurar_estilo(raiz):
     """Preserva o tema nativo: somente espaçamento e hierarquia de texto."""
     estilo = ttk.Style(raiz)
@@ -28,6 +29,7 @@ def configurar_estilo(raiz):
     estilo.configure("Treeview", rowheight=25)
 
 
+# --- PRINCIPAL INICIALIZAÇÃO DA INTERFACE ---
 class Aplicacao:
     def __init__(self, raiz, sistema):
         self.raiz, self.sistema = raiz, sistema
@@ -60,6 +62,7 @@ class Aplicacao:
         self.pesquisar()
         self.abas.select(self.cadastro)
 
+    # --- MONTAGEM VISUAL DOS FORMULÁRIOS E BOTÕES ---
     @staticmethod
     def _titulo(pai, titulo, ajuda):
         ttk.Label(pai, text=titulo, style="Secao.TLabel").pack(anchor="w")
@@ -210,6 +213,7 @@ class Aplicacao:
     def _selecionar_resultado(self, evento=None):
         self.botao_detalhes.configure(state="normal" if self.tabela.selection() else "disabled")
 
+    # --- PROTEÇÃO CONTRA ERROS DE VALIDAÇÃO E GRAVAÇÃO ---
     def _executar(self, acao):
         try:
             return acao()
@@ -218,6 +222,7 @@ class Aplicacao:
             messagebox.showerror("Não foi possível concluir", str(erro), parent=self.raiz)
             return None
 
+    # --- PRINCIPAL CONSULTA E EXIBIÇÃO DOS RESULTADOS ---
     def pesquisar(self):
         def acao():
             textos = {nome: variavel.get().strip() for nome, variavel in self.filtros.items()}
@@ -257,6 +262,7 @@ class Aplicacao:
         self._alternar(self.filtros_extras, self.mostrar_filtros)
         self.pesquisar()
 
+    # --- CONVERSÃO DOS DADOS DO FORMULÁRIO ---
     @staticmethod
     def _ler_formulario(campos):
         valores = {nome: variavel.get() for nome, variavel in campos.items()}
@@ -264,6 +270,7 @@ class Aplicacao:
         valores["hora_encontrado"] = horario_brasileiro(valores["hora_encontrado"])
         return valores
 
+    # --- PRINCIPAL CADASTRO E DETALHES DO OBJETO ---
     def cadastrar(self):
         def acao():
             objeto = self.sistema.cadastrar(**self._ler_formulario(self.campos_cadastro))
@@ -299,6 +306,7 @@ class Aplicacao:
         self.abas.tab(self.detalhes, state="normal")
         self.abas.select(self.detalhes)
 
+    # --- PRINCIPAL CORREÇÃO E DEVOLUÇÃO ---
     def editar(self):
         def acao():
             objeto = self.sistema.editar(self.codigo_selecionado, **self._ler_formulario(self.campos_edicao))
